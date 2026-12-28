@@ -7,14 +7,16 @@
   <meta name="description" content="Sadie Styles is a Brisbane-based model and content creator collaborating with beauty brands and photographers, with exclusive galleries available." />
   <style>
     :root {
-      --bg: #faf8f6;
-      --surface: #ffffff;
-      --text: #1c1917;
-      --muted: #6b645e;
-      --accent: #b86b5c;
-      --accent-hover: #9d5648;
-      --border: #e8e2dc;
-      --radius: 12px;
+      --bg: #fff7fa;
+      --bg-grad: radial-gradient(circle at 10% 0%, #ffe6f0 0%, #fff7fa 45%, #fdf2f8 100%);
+      --surface: rgba(255, 255, 255, 0.86);
+      --text: #2d1b24;
+      --muted: #7c5b6a;
+      --accent: #e56b9c;
+      --accent-deep: #c94c7e;
+      --accent-soft: #ffd6e7;
+      --border: #f3d5e2;
+      --radius: 22px;
       --max-w: 1120px;
     }
 
@@ -30,9 +32,10 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
+      background: var(--bg-grad);
       color: var(--text);
       line-height: 1.6;
+      min-height: 100vh;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -51,15 +54,15 @@
       position: sticky;
       top: 0;
       z-index: 10;
-      background: rgba(250, 248, 246, 0.9);
-      backdrop-filter: blur(8px);
+      background: rgba(255, 247, 250, 0.82);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
 
     .nav-inner {
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 1rem 1.25rem;
+      padding: 0.95rem 1.25rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -68,24 +71,27 @@
 
     .brand {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.25rem;
-      letter-spacing: 0.04em;
+      font-style: italic;
+      font-size: 1.4rem;
+      letter-spacing: 0.02em;
+      color: var(--accent-deep);
     }
 
     nav {
       display: flex;
       align-items: center;
-      gap: 1.25rem;
-      font-size: 0.95rem;
+      gap: 1.35rem;
+      font-size: 0.94rem;
     }
 
     nav a.text-link {
       color: var(--muted);
+      font-weight: 500;
       transition: color 0.2s;
     }
 
     nav a.text-link:hover {
-      color: var(--text);
+      color: var(--accent-deep);
     }
 
     /* Buttons */
@@ -93,40 +99,41 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.4rem;
-      padding: 0.7rem 1.35rem;
+      gap: 0.45rem;
+      padding: 0.75rem 1.45rem;
       border-radius: 999px;
       font-size: 0.92rem;
       font-weight: 600;
-      letter-spacing: 0.01em;
-      transition: background-color 0.2s, transform 0.15s, border-color 0.2s;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background-color 0.2s ease;
       cursor: pointer;
     }
 
     .btn-primary {
-      background-color: var(--accent);
+      background: linear-gradient(135deg, #f07aa9 0%, #d95389 100%);
       color: #fff;
-      border: 1px solid var(--accent);
+      border: none;
+      box-shadow: 0 10px 24px rgba(217, 83, 137, 0.28);
     }
 
     .btn-primary:hover {
-      background-color: var(--accent-hover);
-      border-color: var(--accent-hover);
-      transform: translateY(-1px);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(217, 83, 137, 0.36);
     }
 
     .btn-outline {
-      background-color: transparent;
+      background: var(--surface);
       color: var(--text);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
     }
 
     .btn-outline:hover {
-      border-color: var(--text);
+      border-color: var(--accent);
+      color: var(--accent-deep);
+      transform: translateY(-1px);
     }
 
     .btn-sm {
-      padding: 0.45rem 1rem;
+      padding: 0.5rem 1.05rem;
       font-size: 0.85rem;
     }
 
@@ -134,50 +141,59 @@
     .hero {
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 3.5rem 1.25rem 3rem;
+      padding: 3.5rem 1.25rem 2.75rem;
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: 1.12fr 0.88fr;
       gap: 2.5rem;
       align-items: center;
     }
 
-    .location-tag {
-      display: inline-block;
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
       font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--accent);
       font-weight: 600;
-      margin-bottom: 0.75rem;
+      color: var(--accent-deep);
+      background: var(--accent-soft);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
     }
 
     .hero h1 {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(2.25rem, 5vw, 3.6rem);
+      font-size: clamp(2.4rem, 5.2vw, 3.85rem);
       font-weight: 400;
-      line-height: 1.1;
+      line-height: 1.06;
       margin-bottom: 1rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent-deep);
     }
 
     .hero p {
       color: var(--muted);
       font-size: 1.05rem;
-      max-width: 50ch;
-      margin-bottom: 1.75rem;
+      max-width: 49ch;
+      margin-bottom: 1.8rem;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
+      gap: 0.8rem;
     }
 
     .hero-photo {
-      border-radius: var(--radius);
+      border-radius: 28px;
       overflow: hidden;
       aspect-ratio: 4 / 5;
-      background: var(--border);
-      box-shadow: 0 18px 40px rgba(28, 25, 23, 0.08);
+      background: var(--accent-soft);
+      border: 4px solid #fff;
+      box-shadow: 0 22px 48px rgba(217, 83, 137, 0.18);
     }
 
     .hero-photo img {
@@ -186,11 +202,11 @@
       object-fit: cover;
     }
 
-    /* Section */
+    /* Sections */
     section {
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 3.5rem 1.25rem;
+      padding: 3rem 1.25rem;
     }
 
     .section-head {
@@ -204,8 +220,13 @@
 
     .section-head h2 {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.85rem;
+      font-size: 1.95rem;
       font-weight: 400;
+    }
+
+    .section-head h2 em {
+      font-style: italic;
+      color: var(--accent-deep);
     }
 
     .section-head span {
@@ -216,17 +237,18 @@
     /* Gallery Grid */
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 1rem;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 1.1rem;
     }
 
     .gallery-item {
       border-radius: var(--radius);
       overflow: hidden;
-      background: var(--border);
+      background: var(--accent-soft);
+      border: 3px solid #fff;
+      box-shadow: 0 10px 24px rgba(180, 92, 132, 0.1);
       aspect-ratio: 4 / 5;
       cursor: pointer;
-      position: relative;
     }
 
     .gallery-item img {
@@ -237,27 +259,28 @@
     }
 
     .gallery-item:hover img {
-      transform: scale(1.04);
+      transform: scale(1.05);
     }
 
     /* Exclusive Banner */
     .exclusive-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 2.5rem 2rem;
+      background: linear-gradient(135deg, #fff 0%, #ffeaf3 100%);
+      border: 1.5px solid var(--border);
+      border-radius: 28px;
+      padding: 2.5rem 2.25rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 1.5rem;
+      box-shadow: 0 16px 36px rgba(217, 83, 137, 0.1);
     }
 
     .exclusive-card h2 {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.8rem;
+      font-size: 1.9rem;
       font-weight: 400;
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.35rem;
     }
 
     .exclusive-card p {
@@ -265,37 +288,39 @@
       max-width: 52ch;
     }
 
-    /* Contact / Footer */
+    /* Contact Cards */
     .contact-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
+      gap: 1.1rem;
     }
 
     .info-card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius);
       padding: 1.5rem;
     }
 
     .info-card h3 {
-      font-size: 0.85rem;
+      font-size: 0.78rem;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-bottom: 0.4rem;
+      letter-spacing: 0.1em;
+      color: var(--accent-deep);
+      margin-bottom: 0.45rem;
     }
 
     .info-card a:hover {
-      color: var(--accent);
+      color: var(--accent-deep);
+      text-decoration: underline;
     }
 
     footer {
       border-top: 1px solid var(--border);
       text-align: center;
       padding: 2rem 1.25rem;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       color: var(--muted);
     }
 
@@ -303,7 +328,8 @@
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(20, 17, 15, 0.92);
+      background: rgba(45, 27, 36, 0.9);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -318,7 +344,8 @@
     .lightbox img {
       max-height: 90vh;
       max-width: 92vw;
-      border-radius: 6px;
+      border-radius: 18px;
+      border: 3px solid #fff;
       object-fit: contain;
     }
 
@@ -326,10 +353,13 @@
       position: absolute;
       top: 1.25rem;
       right: 1.5rem;
-      background: none;
+      background: rgba(255, 255, 255, 0.15);
       border: none;
       color: #fff;
-      font-size: 2rem;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      font-size: 1.5rem;
       line-height: 1;
       cursor: pointer;
     }
@@ -358,10 +388,10 @@
     <div class="nav-inner">
       <a href="#" class="brand">Sadie Styles</a>
       <nav>
-        <a href="#portfolio" class="text-link">Portfolio</a>
-        <a href="#contact" class="text-link">Collaborate</a>
+        <a href="#portfolio" class="text-link">Gallery</a>
+        <a href="#contact" class="text-link">Bookings</a>
         <a href="https://your-exclusive-gallery-link.com" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
-          Exclusive Galleries
+          ✨ Exclusive Galleries
         </a>
       </nav>
     </div>
@@ -371,47 +401,47 @@
     <!-- Hero -->
     <section class="hero">
       <div>
-        <span class="location-tag">Brisbane, Australia</span>
-        <h1>Sadie Styles</h1>
+        <span class="pill-tag">✦ Brisbane Beauty &amp; Creator</span>
+        <h1>Sadie <em>Styles</em></h1>
         <p>
-          Amateur model and content creator collaborating with beauty brands and photographers.
-          Explore my selected portfolio below or unlock access to my exclusive galleries.
+          Soft glam, beauty campaigns, and editorial shoots with photographers in Brisbane.
+          Browse my public gallery below or tap in for my exclusive drops.
         </p>
         <div class="hero-actions">
           <a href="https://your-exclusive-gallery-link.com" target="_blank" rel="noopener" class="btn btn-primary">
-            View Exclusive Galleries →
+            ✨ Exclusive Galleries
           </a>
           <a href="#contact" class="btn btn-outline">
-            Work With Me
+            Brand &amp; Shoot Inquiries
           </a>
         </div>
       </div>
 
       <div class="hero-photo">
-        <img src="./images/sadie-styles-content-creator-1.jpg" alt="Sadie Styles portrait" />
+        <img src="sadie-styles-content-creator-1.jpg" alt="Sadie Styles portrait" />
       </div>
     </section>
 
     <!-- Portfolio Gallery -->
     <section id="portfolio">
       <div class="section-head">
-        <h2>Selected Portfolio</h2>
-        <span>Click any photo to view full size</span>
+        <h2>Selected <em>Gallery</em></h2>
+        <span>Tap any shot to open</span>
       </div>
 
       <div class="gallery-grid" id="gallery">
-        <div class="gallery-item"><img src="./images/sadie-styles-content-creator-2.jpg" alt="Sadie Styles portfolio photo 2" loading="lazy" /></div>
-        <div class="gallery-item"><img src="./images/sadie-styles-content-creator-3.jpg" alt="Sadie Styles portfolio photo 3" loading="lazy" /></div>
-        <div class="gallery-item"><img src="./images/sadie-styles-content-creator-4.jpg" alt="Sadie Styles portfolio photo 4" loading="lazy" /></div>
-        <div class="gallery-item"><img src="./images/sadie-styles-content-creator-5.jpg" alt="Sadie Styles portfolio photo 5" loading="lazy" /></div>
-        <div class="gallery-item"><img src="./images/sadie-styles-content-creator-6.jpg" alt="Sadie Styles portfolio photo 6" loading="lazy" /></div>
-        <div class="gallery-item"><img src="./images/sadie-styles-content-creator-7.jpg" alt="Sadie Styles portfolio photo 7" loading="lazy" /></div>
-        <div class="gallery-item"><img src="./images/sadie-styles-content-creator-8.jpg" alt="Sadie Styles portfolio photo 8" loading="lazy" /></div>
-        <div class="gallery-item"><img src="./images/sadie-styles-content-creator-9.jpg" alt="Sadie Styles portfolio photo 9" loading="lazy" /></div>
-        <div class="gallery-item"><img src="./images/sadie-styles-content-creator-10.jpg" alt="Sadie Styles portfolio photo 10" loading="lazy" /></div>
-        <div class="gallery-item"><img src="./images/sadie-styles-content-creator-11.jpg" alt="Sadie Styles portfolio photo 11" loading="lazy" /></div>
-        <div class="gallery-item"><img src="./images/sadie-styles-content-creator-12.jpg" alt="Sadie Styles portfolio photo 12" loading="lazy" /></div>
-        <div class="gallery-item"><img src="./images/sadie-styles-content-creator-13.jpg" alt="Sadie Styles portfolio photo 13" loading="lazy" /></div>
+        <div class="gallery-item"><img src="sadie-styles-content-creator-2.jpg" alt="Sadie Styles photo 2" loading="lazy" /></div>
+        <div class="gallery-item"><img src="sadie-styles-content-creator-3.jpg" alt="Sadie Styles photo 3" loading="lazy" /></div>
+        <div class="gallery-item"><img src="sadie-styles-content-creator-4.jpg" alt="Sadie Styles photo 4" loading="lazy" /></div>
+        <div class="gallery-item"><img src="sadie-styles-content-creator-5.jpg" alt="Sadie Styles photo 5" loading="lazy" /></div>
+        <div class="gallery-item"><img src="sadie-styles-content-creator-6.jpg" alt="Sadie Styles photo 6" loading="lazy" /></div>
+        <div class="gallery-item"><img src="sadie-styles-content-creator-7.jpg" alt="Sadie Styles photo 7" loading="lazy" /></div>
+        <div class="gallery-item"><img src="sadie-styles-content-creator-8.jpg" alt="Sadie Styles photo 8" loading="lazy" /></div>
+        <div class="gallery-item"><img src="sadie-styles-content-creator-9.jpg" alt="Sadie Styles photo 9" loading="lazy" /></div>
+        <div class="gallery-item"><img src="sadie-styles-content-creator-10.jpg" alt="Sadie Styles photo 10" loading="lazy" /></div>
+        <div class="gallery-item"><img src="sadie-styles-content-creator-11.jpg" alt="Sadie Styles photo 11" loading="lazy" /></div>
+        <div class="gallery-item"><img src="sadie-styles-content-creator-12.jpg" alt="Sadie Styles photo 12" loading="lazy" /></div>
+        <div class="gallery-item"><img src="sadie-styles-content-creator-13.jpg" alt="Sadie Styles photo 13" loading="lazy" /></div>
       </div>
     </section>
 
@@ -419,28 +449,27 @@
     <section id="exclusive">
       <div class="exclusive-card">
         <div>
-          <h2>Exclusive Galleries</h2>
+          <h2>VIP &amp; Exclusive Galleries</h2>
           <p>
-            Looking for unreleased sets, behind-the-scenes content, and full high-resolution galleries?
-            Visit my exclusive page for instant access.
+            Unreleased sets, behind-the-scenes clips, and full-res bonus edits live on my exclusive page.
           </p>
         </div>
         <a href="https://your-exclusive-gallery-link.com" target="_blank" rel="noopener" class="btn btn-primary">
-          Unlock Exclusive Content →
+          Open Exclusive Galleries →
         </a>
       </div>
     </section>
 
-    <!-- Contact / Brand Collaborations -->
+    <!-- Contact -->
     <section id="contact">
       <div class="section-head">
-        <h2>Brands &amp; Photographers</h2>
-        <span>Available for beauty campaigns, UGC &amp; studio shoots in Brisbane</span>
+        <h2>Let's <em>Create</em></h2>
+        <span>Beauty brands, UGC &amp; photographer bookings</span>
       </div>
 
       <div class="contact-grid">
         <div class="info-card">
-          <h3>Bookings &amp; Inquiries</h3>
+          <h3>Bookings</h3>
           <a href="mailto:bookings@sadiestyles.com">bookings@sadiestyles.com</a>
         </div>
         <div class="info-card">
@@ -448,15 +477,15 @@
           <a href="https://instagram.com/yourhandle" target="_blank" rel="noopener">@yourhandle</a>
         </div>
         <div class="info-card">
-          <h3>Location</h3>
-          <p>Brisbane, QLD · Available for travel</p>
+          <h3>Based In</h3>
+          <p>Brisbane, QLD · Travel friendly</p>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    &copy; <span id="year"></span> Sadie Styles. All rights reserved.
+    &copy; <span id="year"></span> Sadie Styles · Made with pink energy
   </footer>
 
   <!-- Lightbox Modal -->
